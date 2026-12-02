@@ -13,17 +13,17 @@ from app.services.bootstrap import create_initial_admin
 from app.api.v1.router import api_router
 from app.services.seed import seed_categories
 from starlette.middleware.sessions import SessionMiddleware
+from app.services.seed_products import seed_products
+from fastapi.staticfiles import StaticFiles
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Initial development setup.
-    # Use Alembic migrations instead of create_all in production.
     Base.metadata.create_all(bind=engine)
-
 
     with SessionLocal() as db:
         create_initial_admin(db)
         seed_categories(db)
+        seed_products(db)
 
     yield
 
@@ -53,14 +53,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-Path(settings.UPLOAD_DIR).mkdir(
-    parents=True,
-    exist_ok=True,
-)
+UPLOADS_DIR = Path(settings.UPLOAD_DIR).resolve().parent
+UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+
+print(f"Serving uploaded files from: {UPLOADS_DIR}")
 
 app.mount(
     "/uploads",
-    StaticFiles(directory=settings.UPLOAD_DIR),
+    StaticFiles(directory=str(UPLOADS_DIR)),
     name="uploads",
 )
 

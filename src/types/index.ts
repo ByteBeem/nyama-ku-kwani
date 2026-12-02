@@ -7,7 +7,6 @@ export type Category = {
 
 export type Product = {
   id: string;
-  sn: number;
   name: string;
   description: string;
   price: number;

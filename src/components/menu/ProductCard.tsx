@@ -25,10 +25,10 @@ export default function ProductCard({
     >
       <div className="relative h-56 overflow-hidden">
         <img
-          src={product.image}
-          alt={product.name}
-          className="food-image h-full w-full object-cover"
-        />
+            src={`${process.env.NEXT_PUBLIC_API_URL}${product.image}`}
+            alt={product.name}
+            className="food-image h-full w-full object-cover"
+          />
 
         {product.popular && (
           <span className="absolute left-4 top-4 flex items-center gap-1 rounded-full bg-[#E32932] px-3 py-2 text-xs font-bold">

@@ -1,5 +1,7 @@
 
 from pydantic import BaseModel, ConfigDict, Field
+from uuid import UUID
+
 
 
 class ProductBase(BaseModel):
@@ -12,8 +14,14 @@ class ProductBase(BaseModel):
     available: bool = True
 
 
-class ProductCreate(ProductBase):
-    pass
+class ProductCreate(BaseModel):
+    name: str
+    description: str = ""
+    price: float
+    image: str | None = None
+    category_id: int
+    popular: bool = False
+    available: bool = True
 
 
 class ProductUpdate(BaseModel):
@@ -26,7 +34,16 @@ class ProductUpdate(BaseModel):
     available: bool | None = None
 
 
-class ProductResponse(ProductBase):
-    id: int
 
+
+class ProductResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str
+    description: str
+    price: float
+    image: str | None = None
+    category_id: int
+    available: bool
+    popular: bool

@@ -11,6 +11,8 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 import enum
+import uuid
+from sqlalchemy import Uuid
 
 from app.core.database import Base
 
@@ -46,12 +48,13 @@ class OrderStatus(str, enum.Enum):
 class Order(Base):
     __tablename__ = "orders"
 
-    id: Mapped[int] = mapped_column(
-        Integer,
-        primary_key=True,
-        index=True,
-    )
 
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        primary_key=True,
+        default=uuid.uuid4,
+    )
     order_number: Mapped[str] = mapped_column(
         String(30),
         unique=True,
@@ -144,14 +147,15 @@ class OrderItem(Base):
         primary_key=True,
     )
 
-    order_id: Mapped[int] = mapped_column(
+    order_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
         ForeignKey("orders.id"),
         nullable=False,
     )
-
-    product_id: Mapped[int | None] = mapped_column(
+    product_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
         ForeignKey("products.id"),
-        nullable=True,
+        nullable=False,
     )
 
     product_name: Mapped[str] = mapped_column(

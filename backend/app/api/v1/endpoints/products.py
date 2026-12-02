@@ -13,9 +13,10 @@ from app.schemas.product import (
 from app.api.deps import get_admin_user
 from app.models.user import User
 
+from uuid import UUID
+
 
 router = APIRouter(prefix="/products", tags=["Products"])
-
 
 
 @router.get("/", response_model=list[ProductResponse])
@@ -24,9 +25,14 @@ def get_products(
     search: str | None = None,
     db: Session = Depends(get_db),
 ):
-    query = db.query(Product).join(Category).filter(
-        Product.available.is_(True),
-        Category.is_active.is_(True),
+    query = (
+        db.query(Product)
+        .join(Category)
+        .options(joinedload(Product.category))
+        .filter(
+            Product.available.is_(True),
+            Category.is_active.is_(True),
+        )
     )
 
     if category:
@@ -40,23 +46,31 @@ def get_products(
             )
 
     if search:
+        term = f"%{search}%"
         query = query.filter(
-            Product.name.ilike(f"%{search}%")
+            Product.name.ilike(term)
+            | Product.description.ilike(term)
         )
 
-    return query.order_by(Product.id.desc()).all()
+    return query.order_by(Product.name.asc()).all()
+
 
 
 
 @router.get("/{product_id}", response_model=ProductResponse)
 def get_product(
-    product_id: int,
+    product_id: UUID,
     db: Session = Depends(get_db),
 ):
-    product = db.query(Product).filter(
-        Product.id == product_id,
-        Product.available.is_(True),
-    ).first()
+    product = (
+        db.query(Product)
+        .options(joinedload(Product.category))
+        .filter(
+            Product.id == product_id,
+            Product.available.is_(True),
+        )
+        .first()
+    )
 
     if not product:
         raise HTTPException(404, "Product not found")

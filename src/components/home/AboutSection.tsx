@@ -8,7 +8,7 @@ export default function AboutSection() {
       <div className="container-main grid items-center gap-14 lg:grid-cols-2">
         <div className="relative">
           <img
-            src="https://images.unsplash.com/photo-1558030006-450675393462?w=1000"
+            src={`${process.env.NEXT_PUBLIC_API_URL}/uploads/products/plate2.jpg`}
             alt="Freshly prepared grilled meat"
             className="h-[450px] w-full rounded-2xl object-cover"
           />

@@ -1,11 +1,13 @@
 
+import uuid
+
 from sqlalchemy import (
     String,
     Boolean,
-    Integer,
     Numeric,
     ForeignKey,
     Text,
+    Uuid,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -15,9 +17,10 @@ from app.core.database import Base
 class Product(Base):
     __tablename__ = "products"
 
-    id: Mapped[int] = mapped_column(
-        Integer,
+    id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
         primary_key=True,
+        default=uuid.uuid4,
         index=True,
     )
 

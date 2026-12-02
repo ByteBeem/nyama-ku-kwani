@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { useCart } from "@/context/CartContext";
+import Image from "next/image";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -29,9 +30,15 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0A0A0A]/95 backdrop-blur-xl">
       <div className="container-main flex h-20 items-center justify-between">
         <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#E32932]">
-            <Flame size={25} className="text-white" />
-          </div>
+          <div className="relative h-11 w-11 overflow-hidden rounded-lg">
+          <Image
+            src="/logo.jpg"
+            alt="Nyama Ku Kwani logo"
+            fill
+            priority
+            className="object-contain"
+          />
+        </div>
 
           <div>
             <p className="text-lg font-black tracking-tight">

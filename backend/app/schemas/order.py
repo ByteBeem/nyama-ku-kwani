@@ -1,6 +1,7 @@
 
+from datetime import datetime
+from uuid import UUID
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
-
 from app.models.order import (
     OrderType,
     PaymentMethod,
@@ -10,8 +11,9 @@ from app.models.order import (
 
 
 class OrderItemCreate(BaseModel):
-    product_id: int
-    quantity: int = Field(gt=0, le=50)
+    product_id: UUID
+    quantity: int = Field(gt=0)
+
 
 
 class OrderCreate(BaseModel):
@@ -29,7 +31,7 @@ class OrderCreate(BaseModel):
 
 
 class OrderItemResponse(BaseModel):
-    product_id: int | None
+    product_id: UUID
     product_name: str
     quantity: int
     unit_price: float
@@ -38,8 +40,10 @@ class OrderItemResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+
+
 class OrderResponse(BaseModel):
-    id: int
+    id: UUID
     order_number: str
     customer_name: str
     order_type: OrderType
@@ -49,6 +53,7 @@ class OrderResponse(BaseModel):
     subtotal: float
     delivery_fee: float
     total: float
+    created_at: datetime
     items: list[OrderItemResponse]
 
     model_config = ConfigDict(from_attributes=True)

@@ -11,7 +11,8 @@ export default function CartItem({ item }: { item: Item }) {
   return (
     <div className="flex gap-4 border-b border-white/10 py-5">
       <img
-        src={item.product.image}
+        
+        src={`${process.env.NEXT_PUBLIC_API_URL}${item.product.image}`}
         alt={item.product.name}
         className="h-24 w-24 rounded-lg object-cover"
       />

@@ -1,9 +1,5 @@
-
 import type { Metadata } from "next";
 import "./globals.css";
-
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 import { CartProvider } from "@/context/CartContext";
 
 export const metadata: Metadata = {
@@ -12,29 +8,21 @@ export const metadata: Metadata = {
     template: "%s | NYAMA KU KWANI",
   },
   description:
-    "Order delicious food from NYAMA KU KWANI in Polokwane, Limpopo. Choose delivery or collection.",
-  keywords: [
-    "NYAMA KU KWANI",
-    "restaurant",
-    "food delivery",
-    "Polokwane",
-    "South African food",
-  ],
+    "Order delicious food from NYAMA KU KWANI in Polokwane, Limpopo.",
+  icons: {
+    icon: "/logo.jpg",
+    shortcut: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>
-        <CartProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-        </CartProvider>
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );
