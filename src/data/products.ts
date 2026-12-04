@@ -32,7 +32,6 @@ export const categories: Category[] = [
 export const products: Product[] = [
   {
     id: "nyama-platter",
-    sn:1,
     name: "Signature Nyama Platter",
     description: "A generous grilled meat platter with delicious sides.",
     price: 189,
@@ -43,7 +42,6 @@ export const products: Product[] = [
   },
   {
     id: "grilled-ribs",
-    sn:2,
     name: "BBQ Grilled Ribs",
     description: "Tender ribs coated in a rich BBQ-style sauce.",
     price: 149,
@@ -54,7 +52,6 @@ export const products: Product[] = [
   },
   {
     id: "chicken-meal",
-    sn:3,
     name: "Grilled Chicken Meal",
     description: "Flame-grilled chicken served with tasty sides.",
     price: 99,
@@ -64,7 +61,6 @@ export const products: Product[] = [
   },
   {
     id: "boerewors",
-    sn:4,
     name: "Traditional Boerewors",
     description: "Juicy grilled sausage prepared over the fire.",
     price: 85,
@@ -74,7 +70,6 @@ export const products: Product[] = [
   },
   {
     id: "pap-chakalaka",
-    sn:5,
     name: "Pap & Chakalaka",
     description: "Traditional South African pap with spicy chakalaka.",
     price: 45,
@@ -84,7 +79,6 @@ export const products: Product[] = [
   },
   {
     id: "chips",
-    sn:6,
     name: "Golden Chips",
     description: "Crispy golden potato chips.",
     price: 30,
@@ -94,7 +88,6 @@ export const products: Product[] = [
   },
   {
     id: "cold-drink",
-    sn:7,
     name: "Cold Refreshment",
     description: "A refreshing cold drink.",
     price: 20,

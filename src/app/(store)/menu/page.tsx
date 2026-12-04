@@ -4,8 +4,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search, RefreshCw } from "lucide-react";
 
-import { api, ApiProduct, ApiCategory } from "@/lib/api";
-import { Product } from "@/types";
+import { api, type ApiProduct, type ApiCategory } from "@/lib/api";
+import type { Product } from "@/types";
 
 import ProductCard from "@/components/menu/ProductCard";
 import MenuFilters from "@/components/menu/MenuFilters";
@@ -17,12 +17,9 @@ import {
 } from "next/navigation";
 
 function mapApiProduct(item: ApiProduct): Product {
-  const category =
-    typeof item.category === "object" && item.category !== null
-      ? item.category.slug ||
-        item.category.name?.toLowerCase().replace(/\s+/g, "-") ||
-        ""
-      : item.category || item.category_slug || "";
+  const category = item.category?.slug
+    || item.category?.name.toLowerCase().replace(/\s+/g, "-")
+    || String(item.category_id);
 
   return {
     id: String(item.id),
@@ -30,7 +27,6 @@ function mapApiProduct(item: ApiProduct): Product {
     description: item.description,
     price: Number(item.price),
     image:
-      item.image_url ||
       item.image ||
       "https://images.unsplash.com/photo-1544025162-d76694265947?w=900",
     category,

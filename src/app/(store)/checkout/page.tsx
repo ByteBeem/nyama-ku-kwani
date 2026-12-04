@@ -324,7 +324,6 @@ if (authStatus === "unauthenticated") {
                 {[
                   { value: "delivery", label: "Home delivery" },
                   { value: "collection", label: "Collection" },
-                  { value: "eatin", label: "Eat-In" },
                 ].map((option) => (
                   <button
                     type="button"
@@ -364,7 +363,7 @@ if (authStatus === "unauthenticated") {
             <div className="rounded-xl border border-white/10 bg-[#151515] p-6">
               <h2 className="mb-6 text-xl font-black">Payment method</h2>
 
-              {(orderType === "eatin"
+              {(orderType === "collection"
                 ? [
                     { value: "cash", label: "Cash" },
                     { value: "online", label: "Online payment" },
