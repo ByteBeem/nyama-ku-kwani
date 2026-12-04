@@ -37,7 +37,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [addedProduct, setAddedProduct] = useState<string | null>(null);
-  const toastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const addedDialogRef = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
     try {
@@ -66,14 +66,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items, loaded]);
 
-  useEffect(
-    () => () => {
-      if (toastTimeoutRef.current) {
-        clearTimeout(toastTimeoutRef.current);
-      }
-    },
-    []
-  );
+  useEffect(() => {
+    const dialog = addedDialogRef.current;
+
+    if (addedProduct && dialog && !dialog.open) {
+      dialog.showModal();
+    } else if (!addedProduct && dialog?.open) {
+      dialog.close();
+    }
+  }, [addedProduct]);
 
   const addToCart = (product: Product, options: CartOptions = {}) => {
     if (product.available === false) return;
@@ -103,22 +104,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
 
     setAddedProduct(product.name);
-    if (toastTimeoutRef.current) {
-      clearTimeout(toastTimeoutRef.current);
-    }
-    toastTimeoutRef.current = setTimeout(() => {
-      setAddedProduct(null);
-      toastTimeoutRef.current = null;
-    }, 3000);
   };
 
-  const dismissAddedProduct = () => {
-    setAddedProduct(null);
-    if (toastTimeoutRef.current) {
-      clearTimeout(toastTimeoutRef.current);
-      toastTimeoutRef.current = null;
-    }
-  };
+  const dismissAddedProduct = () => setAddedProduct(null);
 
   const removeFromCart = (cartItemKey: string) => {
     setItems((current) =>
@@ -168,37 +156,62 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
-      {addedProduct && (
-        <div className="pointer-events-none fixed inset-x-4 bottom-4 z-[100] flex justify-center sm:inset-x-auto sm:right-6 sm:justify-end">
-          <div
-            role="status"
-            aria-live="polite"
-            className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl border border-white/10 bg-[#181818] p-4 text-white shadow-2xl shadow-black/50"
-          >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
-              <Check size={18} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold">Added to your order</p>
-              <p className="truncate text-xs text-gray-400">{addedProduct}</p>
-            </div>
-            <Link
-              href="/cart"
-              className="shrink-0 text-xs font-bold text-[#E32932] hover:text-white"
-            >
-              View cart
-            </Link>
+      <dialog
+        ref={addedDialogRef}
+        onCancel={(event) => {
+          event.preventDefault();
+          dismissAddedProduct();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            dismissAddedProduct();
+          }
+        }}
+        aria-labelledby="cart-added-title"
+        aria-describedby="cart-added-product"
+        className="fixed inset-0 m-0 flex h-dvh w-screen max-h-none max-w-none items-center justify-center overflow-y-auto bg-transparent p-4 text-white backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+      >
+        {addedProduct && (
+          <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#171717] p-6 text-center shadow-2xl shadow-black/60 sm:p-8">
             <button
               type="button"
               onClick={dismissAddedProduct}
-              aria-label="Dismiss added to cart notification"
-              className="shrink-0 rounded p-1 text-gray-400 transition hover:text-white"
+              aria-label="Close added to cart dialog"
+              className="absolute right-4 top-4 rounded-lg p-2 text-gray-400 transition hover:bg-white/10 hover:text-white"
             >
-              <X size={16} />
+              <X size={19} />
             </button>
+            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+              <Check size={32} strokeWidth={2.5} />
+            </span>
+            <h2
+              id="cart-added-title"
+              className="mt-5 text-2xl font-black sm:text-3xl"
+            >
+              Added to your order
+            </h2>
+            <p id="cart-added-product" className="mt-2 text-gray-300">
+              {addedProduct}
+            </p>
+            <div className="mt-7 flex flex-col gap-3">
+              <Link
+                href="/cart"
+                onClick={dismissAddedProduct}
+                className="rounded-lg bg-[#E32932] px-5 py-3 font-bold text-white transition hover:bg-[#B91924]"
+              >
+                View cart
+              </Link>
+              <button
+                type="button"
+                onClick={dismissAddedProduct}
+                className="rounded-lg border border-white/10 px-5 py-3 text-sm font-bold text-gray-300 transition hover:border-white/25 hover:text-white"
+              >
+                Continue shopping
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </CartContext.Provider>
   );
 }
