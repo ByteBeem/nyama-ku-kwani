@@ -6,6 +6,7 @@ import { ShoppingBag, ArrowRight } from "lucide-react";
 
 import { useCart } from "@/context/CartContext";
 import CartItem from "@/components/cart/CartItem";
+import { getCartItemKey } from "@/lib/cart";
 
 export default function CartPage() {
   const { items, totalPrice } = useCart();
@@ -42,7 +43,7 @@ export default function CartPage() {
           <div className="grid gap-10 lg:grid-cols-[1fr_350px]">
             <div className="rounded-xl border border-white/10 bg-[#151515] p-6">
               {items.map((item) => (
-                <CartItem key={item.product.id} item={item} />
+                <CartItem key={getCartItemKey(item)} item={item} />
               ))}
             </div>
 

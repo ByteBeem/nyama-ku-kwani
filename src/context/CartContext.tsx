@@ -10,14 +10,21 @@ import {
 } from "react";
 
 import { CartItem, Product } from "@/types";
+import type { MenuAddon } from "@/types";
+import { DEFAULT_SIDES, getCartItemKey } from "@/lib/cart";
+
+type CartOptions = {
+  selectedSides?: MenuAddon[];
+  coldDrink?: MenuAddon | null;
+};
 
 type CartContextType = {
   items: CartItem[];
   totalItems: number;
   totalPrice: number;
-  addToCart: (product: Product) => void;
-  removeFromCart: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  addToCart: (product: Product, options?: CartOptions) => void;
+  removeFromCart: (cartItemKey: string) => void;
+  updateQuantity: (cartItemKey: string, quantity: number) => void;
   clearCart: () => void;
 };
 
@@ -32,7 +39,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const saved = localStorage.getItem("nyama-cart");
 
       if (saved) {
-        setItems(JSON.parse(saved));
+        const savedItems = JSON.parse(saved) as CartItem[];
+        setItems(
+          savedItems.map((item) => ({
+            ...item,
+            selectedSides: item.selectedSides ?? DEFAULT_SIDES,
+            coldDrink: item.coldDrink ?? null,
+          }))
+        );
       }
     } catch {
       localStorage.removeItem("nyama-cart");
@@ -47,41 +61,49 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items, loaded]);
 
-  const addToCart = (product: Product) => {
+  const addToCart = (product: Product, options: CartOptions = {}) => {
     if (product.available === false) return;
+
+    const newItem: CartItem = {
+      product,
+      quantity: 1,
+      selectedSides: options.selectedSides ?? DEFAULT_SIDES,
+      coldDrink: options.coldDrink ?? null,
+    };
+    const newItemKey = getCartItemKey(newItem);
 
     setItems((current) => {
       const existing = current.find(
-        (item) => item.product.id === product.id
+        (item) => getCartItemKey(item) === newItemKey
       );
 
       if (existing) {
         return current.map((item) =>
-          item.product.id === product.id
+          getCartItemKey(item) === newItemKey
             ? { ...item, quantity: item.quantity + 1 }
             : item
         );
       }
 
-      return [...current, { product, quantity: 1 }];
+      return [...current, newItem];
     });
   };
 
-  const removeFromCart = (productId: string) => {
+  const removeFromCart = (cartItemKey: string) => {
     setItems((current) =>
-      current.filter((item) => item.product.id !== productId)
+      current.filter((item) => getCartItemKey(item) !== cartItemKey)
     );
   };
 
-  const updateQuantity = (productId: string, quantity: number) => {
+  const updateQuantity = (cartItemKey: string, quantity: number) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      removeFromCart(cartItemKey);
       return;
     }
 
     setItems((current) =>
       current.map((item) =>
-        item.product.id === productId
+        getCartItemKey(item) === cartItemKey
           ? { ...item, quantity }
           : item
       )
@@ -96,7 +118,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 
   const totalPrice = items.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
+    (sum, item) =>
+      sum +
+      (item.product.price + (item.coldDrink?.price ?? 0)) * item.quantity,
     0
   );
 

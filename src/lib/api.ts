@@ -29,6 +29,39 @@ export interface ApiCategory {
   is_active: boolean;
 }
 
+export interface ProductReview {
+  id: number;
+  product_id: string;
+  reviewer_name: string;
+  rating: number;
+  comment: string | null;
+  created_at: string;
+}
+
+export interface ProductReviews {
+  average_rating: number;
+  total_reviews: number;
+  reviews: ProductReview[];
+}
+
+export interface MenuOption {
+  id: string;
+  name: string;
+  price?: number | null;
+}
+
+export interface MenuOptions {
+  sides: MenuOption[];
+  cold_drinks: MenuOption[];
+  minimum_sides: number;
+}
+
+export interface CreateProductReview {
+  reviewer_name?: string;
+  rating: number;
+  comment?: string;
+}
+
 
 export function mapApiProduct(item: ApiProduct): Product {
   return {
@@ -43,6 +76,14 @@ export function mapApiProduct(item: ApiProduct): Product {
     popular: item.popular,
     available: item.available,
   };
+}
+
+export function getProductImageUrl(image: string): string {
+  if (!image.startsWith("/uploads/")) {
+    return image;
+  }
+
+  return `${API_URL}${image}`;
 }
 
 
@@ -73,6 +114,26 @@ export const api = {
 
   products: () =>
     apiRequest<ApiProduct[]>("/api/v1/products/"),
+
+  product: (id: string) =>
+    apiRequest<ApiProduct>(`/api/v1/products/${encodeURIComponent(id)}`),
+
+  productReviews: (id: string) =>
+    apiRequest<ProductReviews>(
+      `/api/v1/products/${encodeURIComponent(id)}/reviews`
+    ),
+
+  menuOptions: () =>
+    apiRequest<MenuOptions>("/api/v1/menu-options/"),
+
+  createProductReview: (id: string, data: CreateProductReview) =>
+    apiRequest<ProductReview>(
+      `/api/v1/products/${encodeURIComponent(id)}/reviews`,
+      {
+        method: "POST",
+        body: JSON.stringify(data),
+      }
+    ),
 
   categories: () =>
     apiRequest<ApiCategory[]>("/api/v1/categories/"),

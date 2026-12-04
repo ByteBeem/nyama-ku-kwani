@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { OrderType } from "@/types";
+import { getCartItemKey } from "@/lib/cart";
 
 export default function CheckoutPage() {
   const { items, totalPrice } = useCart();
@@ -140,8 +141,10 @@ const handleSubmit = async (event: React.FormEvent) => {
       instructions: form.instructions.trim() || null,
 
       items: items.map((item) => ({
-        product_id:item.product.id,
+        product_id: item.product.id,
         quantity: item.quantity,
+        selected_sides: item.selectedSides.map((side) => side.id),
+        cold_drink_id: item.coldDrink?.id ?? null,
       })),
     };
 
@@ -321,6 +324,7 @@ if (authStatus === "unauthenticated") {
                 {[
                   { value: "delivery", label: "Home delivery" },
                   { value: "collection", label: "Collection" },
+                  { value: "eatin", label: "Eat-In" },
                 ].map((option) => (
                   <button
                     type="button"
@@ -341,7 +345,7 @@ if (authStatus === "unauthenticated") {
                 <textarea
                   required
                   rows={3}
-                  placeholder="Delivery address in Polokwane"
+                  placeholder="Delivery address"
                   value={form.address}
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
                   className="mt-5 w-full rounded-lg border border-white/10 bg-[#0A0A0A] p-4 outline-none focus:border-[#E32932]"
@@ -360,11 +364,16 @@ if (authStatus === "unauthenticated") {
             <div className="rounded-xl border border-white/10 bg-[#151515] p-6">
               <h2 className="mb-6 text-xl font-black">Payment method</h2>
 
-              {[
-                { value: "eft", label: "EFT / Bank transfer" },
-                { value: "cash", label: "Cash on collection" },
-                { value: "online", label: "Online payment" },
-              ].map((option) => (
+              {(orderType === "eatin"
+                ? [
+                    { value: "cash", label: "Cash" },
+                    { value: "online", label: "Online payment" },
+                  ]
+                : [
+                    { value: "eft", label: "EFT / Bank transfer" },
+                    { value: "online", label: "Online payment" },
+                  ]
+              ).map((option) => (
                 <label
                   key={option.value}
                   className="mb-3 flex cursor-pointer items-center gap-4 rounded-lg border border-white/10 p-4"
@@ -388,13 +397,26 @@ if (authStatus === "unauthenticated") {
 
             <div className="mt-6 space-y-4">
               {items.map((item) => (
-                <div key={item.product.id} className="flex justify-between gap-3 text-sm">
-                  <span className="text-gray-400">
-                    {item.quantity} × {item.product.name}
-                  </span>
-                  <span className="font-bold">
-                    R{(item.quantity * item.product.price).toFixed(2)}
-                  </span>
+                <div key={getCartItemKey(item)} className="text-sm">
+                  <div className="flex justify-between gap-3">
+                    <span className="text-gray-400">
+                      {item.quantity} × {item.product.name}
+                    </span>
+                    <span className="font-bold">
+                      R{(
+                        item.quantity *
+                        (item.product.price + (item.coldDrink?.price ?? 0))
+                      ).toFixed(2)}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs leading-5 text-gray-500">
+                    Sides: {item.selectedSides.map((side) => side.name).join(", ")}
+                  </p>
+                  {item.coldDrink && (
+                    <p className="text-xs leading-5 text-gray-500">
+                      Cold drink: {item.coldDrink.name}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

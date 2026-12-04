@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   Activity, BarChart3, Boxes, ChefHat, ChevronLeft, ClipboardList,
-  CreditCard, FileText, LayoutDashboard, Menu, Package, Percent,
+  CreditCard, FileText, LayoutDashboard, LogOut, Menu, Percent,
   Receipt, Settings, ShoppingBasket, Truck, Users, Wallet, X,
   Tags, ShieldCheck, Store
 } from "lucide-react";
+import { adminApi, type AdminUser } from "@/lib/admin-api";
 
 const groups = [
   { label: "Overview", items: [{ label: "Dashboard", href: "/admin", icon: LayoutDashboard }] },
@@ -31,9 +32,9 @@ const groups = [
   { label: "Advanced", items: [
     { label: "Suppliers", href: "/admin/suppliers", icon: Store },
     { label: "Purchases", href: "/admin/purchases", icon: ShoppingBasket },
-    { label: "Receipts & invoices", href: "/admin/receipts", icon: FileText },
+    { label: "Receipts", href: "/admin/receipts", icon: FileText },
     { label: "Reports", href: "/admin/reports", icon: BarChart3 },
-    { label: "Staff & roles", href: "/admin/staff", icon: ShieldCheck },
+    { label: "Staff directory", href: "/admin/staff", icon: ShieldCheck },
     { label: "Audit log", href: "/admin/audit", icon: Activity },
     { label: "Settings", href: "/admin/settings", icon: Settings },
   ]},
@@ -77,7 +78,69 @@ function SidebarContent({ close }: { close?: () => void }) {
 }
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [user, setUser] = useState<AdminUser | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [checking, setChecking] = useState(true);
+  const [authError, setAuthError] = useState("");
+  const [logoutError, setLogoutError] = useState("");
+  const isLoginPage = pathname === "/admin/login";
+
+  useEffect(() => {
+    if (isLoginPage) {
+      setUser(null);
+      setAuthError("");
+      setChecking(false);
+      return;
+    }
+
+    let active = true;
+    setChecking(true);
+    adminApi.me().then((currentUser) => {
+      if (!active) return;
+      if (currentUser.role !== "admin") {
+        setAuthError("Administrator access is required for this area.");
+        setChecking(false);
+        return;
+      }
+      setUser(currentUser);
+      setAuthError("");
+      setChecking(false);
+    }).catch(() => {
+      if (active) router.replace("/admin/login");
+    });
+
+    return () => { active = false; };
+  }, [isLoginPage, pathname, router]);
+
+  async function logout() {
+    setLogoutError("");
+    try {
+      await adminApi.logout();
+      setUser(null);
+      router.replace("/admin/login");
+    } catch (error) {
+      setLogoutError(error instanceof Error ? error.message : "Could not log out.");
+    }
+  }
+
+  if (isLoginPage) return <>{children}</>;
+
+  if (checking || (!user && !authError)) {
+    return <main className="flex min-h-screen items-center justify-center bg-[var(--background)] text-sm text-neutral-400">Checking administrator session…</main>;
+  }
+
+  if (authError) {
+    return <main className="flex min-h-screen items-center justify-center bg-[var(--background)] p-6 text-white">
+      <div className="max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 text-center">
+        <h1 className="text-lg font-black">Administrator access required</h1>
+        <p className="mt-2 text-sm text-neutral-400">{authError}</p>
+        <button onClick={logout} className="brand-button mt-5 rounded-xl px-4 py-2.5 text-xs font-bold">Sign out</button>
+      </div>
+    </main>;
+  }
+
   return <div className="min-h-screen bg-[var(--background)] text-white">
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] border-r border-[var(--border)] bg-[#101010] lg:block">
       <SidebarContent/>
@@ -95,11 +158,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <div><p className="text-sm font-bold">Business management</p><p className="hidden text-[11px] text-neutral-500 sm:block">Manage your store operations</p></div>
         </div>
         <div className="flex items-center gap-2 sm:gap-3">
-          <span className="hidden rounded-full border border-emerald-900/70 bg-emerald-950/40 px-3 py-1.5 text-[10px] font-bold text-emerald-400 sm:inline-flex">DEMO MODE</span>
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-black">NK</div>
-          <div className="hidden sm:block"><p className="text-xs font-bold">Store administrator</p><p className="text-[10px] text-neutral-500">Administrator</p></div>
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand)] text-xs font-black">{user?.name.slice(0, 2).toUpperCase() ?? "AD"}</div>
+          <div className="hidden sm:block"><p className="text-xs font-bold">{user?.name}</p><p className="text-[10px] text-neutral-500">{user?.email}</p></div>
+          <button onClick={logout} title="Sign out" aria-label="Sign out" className="rounded-lg border border-[var(--border)] p-2 text-neutral-300 hover:border-[var(--brand)] hover:text-white"><LogOut size={16}/></button>
         </div>
       </header>
+      {logoutError && <p role="alert" className="bg-red-950/60 px-5 py-2 text-center text-xs text-red-200">{logoutError}</p>}
       <main className="mx-auto w-full max-w-[1600px] p-4 sm:p-6 lg:p-8">{children}</main>
     </div>
   </div>;

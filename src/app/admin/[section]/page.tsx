@@ -10,5 +10,5 @@ export default async function AdminSectionPage({ params }: { params: Promise<{ s
   const { section } = await params;
   const config = adminPages[section];
   if (!config) notFound();
-  return <AdminWorkspace config={config}/>;
+  return <AdminWorkspace section={section} config={config}/>;
 }

@@ -1,11 +1,13 @@
 
 "use client";
 
-import { Plus, Flame, ShoppingBag } from "lucide-react";
+import { Plus, Flame, ShoppingBag, ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
 
 import { Product } from "@/types";
 import { useCart } from "@/context/CartContext";
+import { getProductImageUrl } from "@/lib/api";
 
 export default function ProductCard({
   product,
@@ -21,14 +23,20 @@ export default function ProductCard({
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45 }}
-      className="food-card overflow-hidden rounded-xl border border-white/10 bg-[#151515]"
+      className="food-card relative overflow-hidden rounded-xl border border-white/10 bg-[#151515]"
     >
-      <div className="relative h-56 overflow-hidden">
+      <Link
+        href={`/menu/${product.id}`}
+        aria-label={`View ${product.name} details and ratings`}
+        className="absolute inset-0 z-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E32932]"
+      />
+
+      <div className="pointer-events-none relative z-0 h-56 overflow-hidden bg-[#101010]">
         <img
-            src={`${process.env.NEXT_PUBLIC_API_URL}${product.image}`}
-            alt={product.name}
-            className="food-image h-full w-full object-cover"
-          />
+          src={getProductImageUrl(product.image)}
+          alt={product.name}
+          className="h-full w-full object-contain"
+        />
 
         {product.popular && (
           <span className="absolute left-4 top-4 flex items-center gap-1 rounded-full bg-[#E32932] px-3 py-2 text-xs font-bold">
@@ -44,7 +52,7 @@ export default function ProductCard({
         )}
       </div>
 
-      <div className="p-5">
+      <div className="pointer-events-none relative z-20 p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-lg font-extrabold">
             {product.name}
@@ -59,10 +67,15 @@ export default function ProductCard({
           {product.description}
         </p>
 
+        <p className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gray-300">
+          View details &amp; ratings
+          <ArrowRight size={16} />
+        </p>
+
         <button
           onClick={() => addToCart(product)}
           disabled={product.available === false}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-[#E32932] px-4 py-3 font-bold transition hover:bg-[#B91924] disabled:cursor-not-allowed disabled:opacity-50"
+          className="pointer-events-auto mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-[#E32932] px-4 py-3 font-bold transition hover:bg-[#B91924] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ShoppingBag size={17} />
           Add to order

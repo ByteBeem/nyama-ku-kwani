@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import SectionHeading from "@/components/ui/SectionHeading";
-import { api, ApiCategory } from "@/lib/api";
+import { api, getProductImageUrl, type ApiCategory } from "@/lib/api";
 
 
 const categoryIcons: Record<string, ElementType> = {
@@ -24,14 +24,8 @@ const categoryIcons: Record<string, ElementType> = {
 };
 
 const categoryImages: Record<string, string> = {
-  grills:
-    "https://images.unsplash.com/photo-1558030006-450675393462?w=700",
-  meals:
-    "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=700",
-  sides:
-    "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700",
-  drinks:
-    "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700",
+  "mix-plates": "/uploads/products/plate10.jpg",
+  meals: "/uploads/products/plate3.jpg",
 };
 
 export default function Categories() {
@@ -115,7 +109,7 @@ export default function Categories() {
                   className="group relative h-[300px] overflow-hidden rounded-xl border border-white/10"
                 >
                   <img
-                    src={image}
+                    src={getProductImageUrl(image)}
                     alt={category.name}
                     loading="lazy"
                     className="food-image h-full w-full object-cover opacity-60 transition duration-500 group-hover:scale-110"

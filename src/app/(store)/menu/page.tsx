@@ -128,6 +128,19 @@ export default function MenuPage() {
     });
   }, [products, category, search]);
 
+  const productGroups = useMemo(
+    () =>
+      categories
+        .map((menuCategory) => ({
+          category: menuCategory,
+          products: filteredProducts.filter(
+            (product) => product.category === menuCategory.slug
+          ),
+        }))
+        .filter((group) => group.products.length > 0),
+    [categories, filteredProducts]
+  );
+
   return (
     <section className="min-h-screen bg-[#0A0A0A]">
       <div className="border-b border-white/10 bg-[#111111] py-20">
@@ -203,14 +216,28 @@ export default function MenuPage() {
             </div>
 
             {filteredProducts.length > 0 ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {filteredProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                  />
-                ))}
-              </div>
+              category === "all" && productGroups.length > 0 ? (
+                <div className="space-y-12">
+                  {productGroups.map((group) => (
+                    <section key={group.category.id}>
+                      <h3 className="mb-5 text-2xl font-black">
+                        {group.category.name}
+                      </h3>
+                      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        {group.products.map((product) => (
+                          <ProductCard key={product.id} product={product} />
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {filteredProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+              )
             ) : (
               <div className="rounded-xl border border-white/10 bg-[#151515] py-20 text-center">
                 <h3 className="text-xl font-bold">

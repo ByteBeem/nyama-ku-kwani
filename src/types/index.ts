@@ -19,6 +19,14 @@ export type Product = {
 export type CartItem = {
   product: Product;
   quantity: number;
+  selectedSides: MenuAddon[];
+  coldDrink: MenuAddon | null;
+};
+
+export type MenuAddon = {
+  id: string;
+  name: string;
+  price: number;
 };
 
 export type OrderType = "delivery" | "collection";

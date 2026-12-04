@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 
 import { useCart } from "@/context/CartContext";
 import CartItem from "./CartItem";
+import { getCartItemKey } from "@/lib/cart";
 
 export default function CartDrawer({
   open,
@@ -58,7 +59,7 @@ export default function CartDrawer({
                 </div>
               ) : (
                 items.map((item) => (
-                  <CartItem key={item.product.id} item={item} />
+                  <CartItem key={getCartItemKey(item)} item={item} />
                 ))
               )}
             </div>

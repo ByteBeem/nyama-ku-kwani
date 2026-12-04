@@ -33,7 +33,7 @@ export default function Footer() {
 
           <p className="mt-6 max-w-xs text-sm leading-7 text-gray-400">
             Bringing people together through good food and great flavour.
-            Proudly based in Polokwane, Limpopo.
+           
           </p>
         </div>
 
@@ -62,10 +62,6 @@ export default function Footer() {
         <div>
           <h3 className="mb-5 font-black">Our location</h3>
 
-          <div className="flex gap-3 text-sm leading-6 text-gray-400">
-            <MapPin size={19} className="shrink-0 text-[#E32932]" />
-            <span>Polokwane, Limpopo, South Africa</span>
-          </div>
 
           <div className="mt-6 flex gap-4">
             <a
