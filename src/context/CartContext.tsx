@@ -67,13 +67,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items, loaded]);
 
   useEffect(() => {
-    const dialog = addedDialogRef.current;
+    if (!addedProduct) return;
 
-    if (addedProduct && dialog && !dialog.open) {
-      dialog.showModal();
-    } else if (!addedProduct && dialog?.open) {
-      dialog.close();
-    }
+    const dialog = addedDialogRef.current;
+    if (!dialog) return;
+
+    dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
   }, [addedProduct]);
 
   const addToCart = (product: Product, options: CartOptions = {}) => {
@@ -156,22 +158,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
-      <dialog
-        ref={addedDialogRef}
-        onCancel={(event) => {
-          event.preventDefault();
-          dismissAddedProduct();
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
+      {addedProduct && (
+        <dialog
+          ref={addedDialogRef}
+          onCancel={(event) => {
+            event.preventDefault();
             dismissAddedProduct();
-          }
-        }}
-        aria-labelledby="cart-added-title"
-        aria-describedby="cart-added-product"
-        className="fixed inset-0 m-0 flex h-dvh w-screen max-h-none max-w-none items-center justify-center overflow-y-auto bg-transparent p-4 text-white backdrop:bg-black/80 backdrop:backdrop-blur-sm"
-      >
-        {addedProduct && (
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              dismissAddedProduct();
+            }
+          }}
+          aria-labelledby="cart-added-title"
+          aria-describedby="cart-added-product"
+          className="fixed inset-0 m-0 flex h-dvh w-screen max-h-none max-w-none items-center justify-center overflow-y-auto bg-transparent p-4 text-white backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+        >
           <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#171717] p-6 text-center shadow-2xl shadow-black/60 sm:p-8">
             <button
               type="button"
@@ -210,8 +212,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
               </button>
             </div>
           </div>
-        )}
-      </dialog>
+        </dialog>
+      )}
     </CartContext.Provider>
   );
 }
