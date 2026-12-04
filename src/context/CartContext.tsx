@@ -5,9 +5,12 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   ReactNode,
 } from "react";
+import { Check, X } from "lucide-react";
+import Link from "next/link";
 
 import { CartItem, Product } from "@/types";
 import type { MenuAddon } from "@/types";
@@ -33,6 +36,8 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [addedProduct, setAddedProduct] = useState<string | null>(null);
+  const toastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     try {
@@ -61,6 +66,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items, loaded]);
 
+  useEffect(
+    () => () => {
+      if (toastTimeoutRef.current) {
+        clearTimeout(toastTimeoutRef.current);
+      }
+    },
+    []
+  );
+
   const addToCart = (product: Product, options: CartOptions = {}) => {
     if (product.available === false) return;
 
@@ -87,6 +101,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
       return [...current, newItem];
     });
+
+    setAddedProduct(product.name);
+    if (toastTimeoutRef.current) {
+      clearTimeout(toastTimeoutRef.current);
+    }
+    toastTimeoutRef.current = setTimeout(() => {
+      setAddedProduct(null);
+      toastTimeoutRef.current = null;
+    }, 3000);
+  };
+
+  const dismissAddedProduct = () => {
+    setAddedProduct(null);
+    if (toastTimeoutRef.current) {
+      clearTimeout(toastTimeoutRef.current);
+      toastTimeoutRef.current = null;
+    }
   };
 
   const removeFromCart = (cartItemKey: string) => {
@@ -137,6 +168,37 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
+      {addedProduct && (
+        <div className="pointer-events-none fixed inset-x-4 bottom-4 z-[100] flex justify-center sm:inset-x-auto sm:right-6 sm:justify-end">
+          <div
+            role="status"
+            aria-live="polite"
+            className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl border border-white/10 bg-[#181818] p-4 text-white shadow-2xl shadow-black/50"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+              <Check size={18} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold">Added to your order</p>
+              <p className="truncate text-xs text-gray-400">{addedProduct}</p>
+            </div>
+            <Link
+              href="/cart"
+              className="shrink-0 text-xs font-bold text-[#E32932] hover:text-white"
+            >
+              View cart
+            </Link>
+            <button
+              type="button"
+              onClick={dismissAddedProduct}
+              aria-label="Dismiss added to cart notification"
+              className="shrink-0 rounded p-1 text-gray-400 transition hover:text-white"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+      )}
     </CartContext.Provider>
   );
 }
