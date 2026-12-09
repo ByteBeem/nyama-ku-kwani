@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s | NYAMA KOKWANI",
   },
   description:
-    "Order delicious food from NYAMA KOKWANI in Polokwane, Limpopo.",
+    "Order delicious food from NYAMA KOKWANI in Midrand.",
   icons: {
     icon: "/logo.jpg",
     shortcut: "/logo.jpg",

@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Send } from "lucide-react";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -27,17 +27,7 @@ export default function ContactPage() {
               <div>
                 <h3 className="font-bold">Our location</h3>
                 <p className="mt-2 text-sm text-gray-400">
-                  Polokwane, Limpopo, South Africa
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-5">
-              <Phone className="text-[#E32932]" size={25} />
-              <div>
-                <h3 className="font-bold">Telephone</h3>
-                <p className="mt-2 text-sm text-gray-400">
-                  Contact details coming soon.
+                  150 Dane Road, Austin View, Glen Austin, Midrand 1685
                 </p>
               </div>
             </div>
@@ -46,9 +36,12 @@ export default function ContactPage() {
               <Mail className="text-[#E32932]" size={25} />
               <div>
                 <h3 className="font-bold">Email</h3>
-                <p className="mt-2 text-sm text-gray-400">
-                  Contact details coming soon.
-                </p>
+                <a
+                  href="mailto:info@nyamakokwani.co.za"
+                  className="mt-2 block text-sm text-gray-400 transition hover:text-[#E32932]"
+                >
+                  info@nyamakokwani.co.za
+                </a>
               </div>
             </div>
           </div>

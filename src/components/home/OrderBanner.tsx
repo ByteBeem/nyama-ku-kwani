@@ -21,7 +21,7 @@ export default function OrderBanner() {
 
             <p className="mt-5 max-w-lg leading-7 text-white/85">
               Order your favourites online and choose delivery or
-              collection in Polokwane.
+              collection in Midrand.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">

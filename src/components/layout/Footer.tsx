@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Star } from "lucide-react";
+import { Star } from "lucide-react";
 
 export default function Footer() {
   
@@ -61,7 +61,16 @@ export default function Footer() {
         {/* Location */}
         <div>
           <h3 className="mb-5 font-black">Our location</h3>
-
+          <p className="text-sm leading-7 text-gray-400">
+            150 Dane Road, Austin View,<br />
+            Glen Austin, Midrand 1685
+          </p>
+          <a
+            href="mailto:info@nyamakokwani.co.za"
+            className="mt-4 block text-sm text-gray-400 transition hover:text-[#E32932]"
+          >
+            info@nyamakokwani.co.za
+          </a>
 
           <div className="mt-6 flex gap-4">
             <a

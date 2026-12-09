@@ -22,8 +22,8 @@ export const DEFAULT_STORE_CONFIG: StoreConfig = {
   delivery_fee: 0,
   min_order: 0,
   phone: "",
-  email: "",
-  address: "",
+  email: "info@nyamakokwani.co.za",
+  address: "150 Dane Road, Austin View, Glen Austin, Midrand 1685",
   opening_hours: "",
   online_payments: true,
   payment_provider: "payfast",
@@ -42,6 +42,8 @@ export async function fetchStoreConfig(): Promise<StoreConfig> {
       ...DEFAULT_STORE_CONFIG,
       ...(await response.json()),
       store_name: "NYAMA KOKWANI",
+      email: "info@nyamakokwani.co.za",
+      address: "150 Dane Road, Austin View, Glen Austin, Midrand 1685",
     };
   } catch {
     return DEFAULT_STORE_CONFIG;

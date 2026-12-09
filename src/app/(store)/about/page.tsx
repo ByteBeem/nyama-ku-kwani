@@ -43,7 +43,7 @@ export default function AboutPage() {
           </p>
 
           <p className="mt-5 leading-8 text-gray-400">
-            Our goal is to offer customers in Polokwane a convenient
+            Our goal is to offer customers in Midrand a convenient
             way to discover our menu and enjoy their favourite meals.
           </p>
 
@@ -60,7 +60,7 @@ export default function AboutPage() {
         {[
           { icon: Heart, title: "Passion", text: "Food prepared with care." },
           { icon: Utensils, title: "Quality", text: "A commitment to good food." },
-          { icon: MapPin, title: "Community", text: "Proudly based in Polokwane." },
+          { icon: MapPin, title: "Community", text: "Proudly based in Midrand." },
         ].map((item) => {
           const Icon = item.icon;
 
