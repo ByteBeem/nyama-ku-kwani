@@ -55,6 +55,9 @@ export default function Footer() {
             <Link className="block hover:text-[#E32932]" href="/cart">Shopping cart</Link>
             <Link className="block hover:text-[#E32932]" href="/checkout">Checkout</Link>
             <Link className="block hover:text-[#E32932]" href="/orders">Track orders</Link>
+            <Link className="block hover:text-[#E32932]" href="/shipping-policy">Shipping &amp; delivery</Link>
+            <Link className="block hover:text-[#E32932]" href="/refund-policy">Refund policy</Link>
+            <Link className="block hover:text-[#E32932]" href="/return-policy">Returns policy</Link>
           </div>
         </div>
 
