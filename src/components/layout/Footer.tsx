@@ -14,7 +14,7 @@ export default function Footer() {
             <div className="relative h-11 w-11 overflow-hidden rounded-lg">
               <Image
                 src="/logo.jpg"
-                alt="Nyama Ku Kwani logo"
+                alt="Nyama Kokwani logo"
                 fill
                 className="object-contain"
                 sizes="44px"
@@ -23,7 +23,7 @@ export default function Footer() {
 
             <div>
               <p className="font-black">
-                NYAMA <span className="text-[#E32932]">KU KWANI</span>
+                NYAMA <span className="text-[#E32932]">KOKWANI</span>
               </p>
               <p className="text-[9px] tracking-[3px] text-gray-500">
                 REAL FOOD. REAL FLAVOUR.
@@ -87,7 +87,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-main flex flex-wrap justify-between gap-4 py-6 text-xs text-gray-500">
           <p>
-            © 2026 NYAMA KU KWANI. All rights reserved.
+            © 2026 NYAMA KOKWANI. All rights reserved.
           </p>
           <p>Made with passion in South Africa.</p>
         </div>

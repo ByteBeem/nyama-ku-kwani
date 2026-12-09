@@ -4,11 +4,11 @@ import { CartProvider } from "@/context/CartContext";
 
 export const metadata: Metadata = {
   title: {
-    default: "NYAMA KU KWANI | Real Food. Real Flavour.",
-    template: "%s | NYAMA KU KWANI",
+    default: "NYAMA KOKWANI | Real Food. Real Flavour.",
+    template: "%s | NYAMA KOKWANI",
   },
   description:
-    "Order delicious food from NYAMA KU KWANI in Polokwane, Limpopo.",
+    "Order delicious food from NYAMA KOKWANI in Polokwane, Limpopo.",
   icons: {
     icon: "/logo.jpg",
     shortcut: "/logo.jpg",

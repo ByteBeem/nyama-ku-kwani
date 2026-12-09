@@ -32,7 +32,7 @@ export default function AboutSection() {
           </h2>
 
           <p className="mt-6 leading-8 text-gray-400">
-            Welcome to NYAMA KU KWANI. We are building a food experience
+            Welcome to NYAMA KOKWANI. We are building a food experience
             centred around great taste, satisfying meals and the joy of
             sharing good food.
           </p>

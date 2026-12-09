@@ -39,7 +39,7 @@ export default function Hero() {
 
           <p className="mt-7 max-w-xl text-base leading-8 text-gray-300 sm:text-lg">
             Good food brings people together. Enjoy delicious meals
-            prepared with passion at NYAMA KU KWANI.
+            prepared with passion at NYAMA KOKWANI.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">

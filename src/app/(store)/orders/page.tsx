@@ -478,7 +478,7 @@ export default function OrdersPage() {
           </div>
 
           <p className="mt-7 text-sm font-bold uppercase tracking-widest text-[#E32932]">
-            NYAMA KU KWANI
+            NYAMA KOKWANI
           </p>
 
           <h1 className="mt-5 text-3xl font-black text-white">
@@ -521,7 +521,7 @@ export default function OrdersPage() {
 
         <div className="container-main relative py-16 sm:py-20">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#E32932]">
-            NYAMA KU KWANI · CUSTOMER ORDERS
+            NYAMA KOKWANI · CUSTOMER ORDERS
           </p>
 
           <div className="mt-5 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">

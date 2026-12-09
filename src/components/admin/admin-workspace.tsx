@@ -305,7 +305,7 @@ export function AdminWorkspace({
   return <div className="space-y-6">
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <p className="mb-2 text-[10px] font-black uppercase tracking-[.24em] text-[var(--brand)]">NYAMA KU KWANI / ADMIN</p>
+        <p className="mb-2 text-[10px] font-black uppercase tracking-[.24em] text-[var(--brand)]">NYAMA KOKWANI / ADMIN</p>
         <h1 className="text-2xl font-black tracking-tight sm:text-3xl">{config.title}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-400">{config.description}</p>
       </div>

@@ -33,7 +33,7 @@ export default function Navbar() {
           <div className="relative h-11 w-11 overflow-hidden rounded-lg">
           <Image
             src="/logo.jpg"
-            alt="Nyama Ku Kwani logo"
+            alt="Nyama Kokwani logo"
             fill
             priority
             className="object-contain"
@@ -42,7 +42,7 @@ export default function Navbar() {
 
           <div>
             <p className="text-lg font-black tracking-tight">
-              NYAMA <span className="text-[#E32932]">KU KWANI</span>
+              NYAMA <span className="text-[#E32932]">KOKWANI</span>
             </p>
             <p className="text-[9px] font-bold tracking-[3px] text-gray-500">
               REAL FOOD. REAL FLAVOUR.

@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
         <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-950/60 text-[var(--brand)]">
           <LockKeyhole size={22}/>
         </div>
-        <p className="text-[10px] font-black uppercase tracking-[.24em] text-[var(--brand)]">NYAMA KU KWANI / ADMIN</p>
+        <p className="text-[10px] font-black uppercase tracking-[.24em] text-[var(--brand)]">NYAMA KOKWANI / ADMIN</p>
         <h1 className="mt-2 text-2xl font-black tracking-tight">Administrator sign in</h1>
         <p className="mt-2 text-sm leading-6 text-neutral-400">Sign in with the administrator account configured for this store.</p>
 

@@ -17,7 +17,7 @@ export default function AboutPage() {
             ABOUT <span className="text-[#E32932]">US.</span>
           </h1>
           <p className="mt-6 max-w-2xl leading-8 text-gray-400">
-            Discover NYAMA KU KWANI, a restaurant brand built around
+            Discover NYAMA KOKWANI, a restaurant brand built around
             delicious food and the experience of sharing a great meal.
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function AboutPage() {
           </h2>
 
           <p className="mt-6 leading-8 text-gray-400">
-            At NYAMA KU KWANI, we believe that food is more than
+            At NYAMA KOKWANI, we believe that food is more than
             something to eat. It is an opportunity to connect, share
             experiences and create memories.
           </p>

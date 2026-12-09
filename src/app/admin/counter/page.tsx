@@ -87,7 +87,7 @@ export default function CounterPage() {
   return <div className="space-y-6">
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="mb-2 text-[10px] font-black uppercase tracking-[.24em] text-[var(--brand)]">NYAMA KU KWANI / COUNTER</p>
+        <p className="mb-2 text-[10px] font-black uppercase tracking-[.24em] text-[var(--brand)]">NYAMA KOKWANI / COUNTER</p>
         <h1 className="text-2xl font-black tracking-tight sm:text-3xl">Counter &amp; kitchen</h1>
         <p className="mt-2 text-sm text-neutral-400">Accept customers&apos; order numbers and move orders through the kitchen. Refreshes every 15 seconds.</p>
       </div>

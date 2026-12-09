@@ -46,10 +46,10 @@ function SidebarContent({ close }: { close?: () => void }) {
   return <div className="flex h-full flex-col">
     <div className="flex h-[76px] items-center gap-3 border-b border-[var(--border)] px-5">
       <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-white/5">
-        <Image src="/logo.jpg" alt="Nyama Ku Kwani" fill sizes="40px" className="object-contain p-1" />
+        <Image src="/logo.jpg" alt="Nyama Kokwani" fill sizes="40px" className="object-contain p-1" />
       </div>
       <div className="min-w-0">
-        <p className="truncate text-sm font-black tracking-wide">NYAMA KU KWANI</p>
+        <p className="truncate text-sm font-black tracking-wide">NYAMA KOKWANI</p>
         
       </div>
       {close && <button onClick={close} className="ml-auto rounded-lg p-2 text-[var(--muted)] hover:bg-white/5 lg:hidden" aria-label="Close menu"><X size={19}/></button>}
@@ -73,7 +73,7 @@ function SidebarContent({ close }: { close?: () => void }) {
       <Link href="/" className="flex items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-3 text-xs font-bold text-neutral-300 transition hover:border-[var(--brand)] hover:text-white">
         <ChevronLeft size={16}/> View online store
       </Link>
-      <p className="mt-3 text-center text-[10px] text-neutral-600">NYAMA KU KWANI · BUSINESS MANAGEMENT</p>
+      <p className="mt-3 text-center text-[10px] text-neutral-600">NYAMA KOKWANI · BUSINESS MANAGEMENT</p>
     </div>
   </div>;
 }

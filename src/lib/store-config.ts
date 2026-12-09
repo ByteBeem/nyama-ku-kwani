@@ -17,7 +17,7 @@ export type StoreConfig = {
 };
 
 export const DEFAULT_STORE_CONFIG: StoreConfig = {
-  store_name: "NYAMA KU KWANI",
+  store_name: "NYAMA KOKWANI",
   open: true,
   delivery_fee: 0,
   min_order: 0,
@@ -38,7 +38,11 @@ export async function fetchStoreConfig(): Promise<StoreConfig> {
       cache: "no-store",
     });
     if (!response.ok) return DEFAULT_STORE_CONFIG;
-    return { ...DEFAULT_STORE_CONFIG, ...(await response.json()) };
+    return {
+      ...DEFAULT_STORE_CONFIG,
+      ...(await response.json()),
+      store_name: "NYAMA KOKWANI",
+    };
   } catch {
     return DEFAULT_STORE_CONFIG;
   }

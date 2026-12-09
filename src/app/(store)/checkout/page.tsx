@@ -257,7 +257,7 @@ export default function CheckoutPage() {
       <section className="min-h-screen bg-[#0A0A0A] flex items-center justify-center px-5 py-20">
         <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#151515] p-8 text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-[#E32932]">
-            NYAMA KU KWANI
+            NYAMA KOKWANI
           </p>
 
           <h1 className="mt-5 text-3xl font-black text-white">

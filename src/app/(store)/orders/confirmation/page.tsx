@@ -238,7 +238,7 @@ function ConfirmationContent() {
       const link = document.createElement("a");
 
       link.href = downloadUrl;
-      link.download = `NYAMA-KU-KWANI-${orderNumber}-Receipt.pdf`;
+      link.download = `NYAMA-KOKWANI-${orderNumber}-Receipt.pdf`;
 
       document.body.appendChild(link);
       link.click();
@@ -614,7 +614,7 @@ function ConfirmationContent() {
               REAL FOOD. REAL FLAVOUR.
             </p>
             <p className="mt-2 text-[11px] text-white/30">
-              Thank you for choosing NYAMA KU KWANI.
+              Thank you for choosing NYAMA KOKWANI.
             </p>
           </div>
         </motion.section>
@@ -626,7 +626,7 @@ function ConfirmationContent() {
           transition={{ delay: 1.4, duration: 0.8 }}
           className="mt-8 text-center text-[10px] tracking-[0.15em] text-white/25"
         >
-          NYAMA KU KWANI
+          NYAMA KOKWANI
           <span className="mx-2 text-[#E32932]">•</span>
           REAL FOOD. REAL FLAVOUR.
         </motion.p>
